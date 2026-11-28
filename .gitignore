@@ -1,0 +1,9 @@
+# Local database credentials
+config/database.local.php
+
+# Environment files
+.env
+.env.*
+
+# Temporary files
+*.log
