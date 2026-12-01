@@ -42,6 +42,13 @@ require_once __DIR__ . '/../includes/header.php';
             </a>
 
             <a
+                href="<?= BASE_URL ?>/budgets/index.php"
+                class="btn-secondary"
+            >
+                Manage Budgets
+            </a>
+
+            <a
                 href="<?= BASE_URL ?>/auth/logout.php"
                 class="btn-secondary"
             >
