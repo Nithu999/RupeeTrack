@@ -28,6 +28,13 @@ require_once __DIR__ . '/../includes/header.php';
             </p>
 
             <a
+                href="<?= BASE_URL ?>/dashboard.php"
+                class="btn-primary"
+            >
+                View Dashboard
+            </a>
+
+            <a
                 href="<?= BASE_URL ?>/expenses/index.php"
                 class="btn-primary"
             >
