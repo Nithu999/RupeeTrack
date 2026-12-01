@@ -55,6 +55,10 @@ require_once __DIR__ . '/../includes/header.php';
                 Manage Budgets
             </a>
 
+            <a href="<?= BASE_URL ?>/reports/index.php" class="btn-secondary">
+    Reports & Analytics
+</a>
+
             <a
                 href="<?= BASE_URL ?>/auth/logout.php"
                 class="btn-secondary"
