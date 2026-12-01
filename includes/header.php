@@ -1,6 +1,7 @@
 
 <?php
 require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/auth.php';
 
 $pageTitle = $pageTitle ?? APP_NAME;
 $flash = get_flash();
@@ -27,8 +28,41 @@ $flash = get_flash();
         </a>
 
         <nav>
-            <a href="<?= BASE_URL ?>/auth/login.php">Login</a>
-            <a href="<?= BASE_URL ?>/auth/register.php">Register</a>
+
+            <?php if (isLoggedIn()): ?>
+
+                <a href="<?= BASE_URL ?>/dashboard.php">
+                    Dashboard
+                </a>
+
+                <form action="<?= BASE_URL ?>/auth/logout.php"
+                      method="POST"
+                      style="display: inline;">
+
+                    <input
+                        type="hidden"
+                        name="auth_csrf_token"
+                        value="<?= e(authCsrfToken()) ?>"
+                    >
+
+                    <button type="submit" class="nav-link">
+                        Logout
+                    </button>
+
+                </form>
+
+            <?php else: ?>
+
+                <a href="<?= BASE_URL ?>/auth/login.php">
+                    Login
+                </a>
+
+                <a href="<?= BASE_URL ?>/auth/register.php">
+                    Register
+                </a>
+
+            <?php endif; ?>
+
         </nav>
     </div>
 </header>

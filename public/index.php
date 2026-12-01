@@ -59,12 +59,19 @@ require_once __DIR__ . '/../includes/header.php';
     Reports & Analytics
 </a>
 
-            <a
-                href="<?= BASE_URL ?>/auth/logout.php"
-                class="btn-secondary"
-            >
-                Logout
-            </a>
+            <form action="<?= BASE_URL ?>/auth/logout.php" method="POST" style="display: inline;">
+
+    <input
+        type="hidden"
+        name="auth_csrf_token"
+        value="<?= e(authCsrfToken()) ?>"
+    >
+
+    <button type="submit" class="btn btn-danger">
+        Logout
+    </button>
+
+</form>
 
         </div>
 
