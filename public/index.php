@@ -35,6 +35,13 @@ require_once __DIR__ . '/../includes/header.php';
             </a>
 
             <a
+                href="<?= BASE_URL ?>/categories/index.php"
+                class="btn-secondary"
+            >
+                Manage Categories
+            </a>
+
+            <a
                 href="<?= BASE_URL ?>/auth/logout.php"
                 class="btn-secondary"
             >
