@@ -1,3 +1,4 @@
+
 <?php
 
 require_once __DIR__ . '/../config/app.php';
@@ -27,8 +28,15 @@ require_once __DIR__ . '/../includes/header.php';
             </p>
 
             <a
-                href="<?= BASE_URL ?>/auth/logout.php"
+                href="<?= BASE_URL ?>/expenses/index.php"
                 class="btn-primary"
+            >
+                Manage Expenses
+            </a>
+
+            <a
+                href="<?= BASE_URL ?>/auth/logout.php"
+                class="btn-secondary"
             >
                 Logout
             </a>
