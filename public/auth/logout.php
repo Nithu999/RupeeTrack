@@ -5,7 +5,7 @@ require_once __DIR__ . '/../../includes/auth.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $csrfToken = $_POST['csrf_token'] ?? null;
+    $csrfToken = $_POST['auth_csrf_token'] ?? null;
 
     if (!verifyAuthCsrfToken($csrfToken)) {
         http_response_code(403);
@@ -62,7 +62,7 @@ require_once __DIR__ . '/../../includes/header.php';
 
             <input
                 type="hidden"
-                name="csrf_token"
+                name="auth_csrf_token"
                 value="<?= htmlspecialchars(authCsrfToken()) ?>"
             >
 
