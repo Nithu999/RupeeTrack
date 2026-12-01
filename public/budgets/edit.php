@@ -1,3 +1,4 @@
+
 <?php
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../config/database.php';
@@ -41,7 +42,7 @@ $budgetMonth = substr($budget['budget_month'], 0, 7);
 
 $error = '';
 
-// Fetch categories
+// Fetch categories belonging to current user
 $stmt = $pdo->prepare("
     SELECT category_id, category_name
     FROM categories
@@ -55,7 +56,8 @@ $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
+    // Verify CSRF token
+    if (!verify_csrf_token()) {
         http_response_code(403);
         exit('Invalid security token.');
     }
@@ -64,23 +66,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $budgetAmount = trim($_POST['budget_amount'] ?? '');
     $budgetMonth = $_POST['budget_month'] ?? '';
 
-    if (!preg_match('/^\d{1,10}(\.\d{1,2})?$/', $budgetAmount)
-        || (float) $budgetAmount <= 0) {
+    // Validate budget amount
+    if (
+        !preg_match('/^\d{1,10}(\.\d{1,2})?$/', $budgetAmount)
+        || (float) $budgetAmount <= 0
+    ) {
 
         $error = 'Enter a valid budget amount.';
 
-    } elseif (!ctype_digit((string) $categoryId)
-        || (int) $categoryId <= 0) {
+    // Validate category ID
+    } elseif (
+        !ctype_digit((string) $categoryId)
+        || (int) $categoryId <= 0
+    ) {
 
         $error = 'Please select a valid category.';
 
-    } elseif (!preg_match('/^(19|[2-9][0-9])\d{2}-(0[1-9]|1[0-2])$/', $budgetMonth)) {
+    // Validate budget month
+    } elseif (
+        !preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $budgetMonth)
+        || !DateTime::createFromFormat('!Y-m', $budgetMonth)
+        || DateTime::createFromFormat('!Y-m', $budgetMonth)->format('Y-m') !== $budgetMonth
+    ) {
 
         $error = 'Please select a valid month.';
 
     } else {
 
-        // Verify category ownership
+        // Verify category belongs to current user
         $stmt = $pdo->prepare("
             SELECT category_id
             FROM categories

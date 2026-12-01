@@ -9,7 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit('Method not allowed.');
 }
 
-if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
+if (!verify_csrf_token()) {
     http_response_code(403);
     exit('Invalid security token.');
 }

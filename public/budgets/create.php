@@ -26,7 +26,7 @@ $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
+    if (!verify_csrf_token()) {
         http_response_code(403);
         exit('Invalid security token.');
     }
@@ -50,10 +50,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // Validate month
-    elseif (!preg_match('/^(19|[2-9][0-9])\d{2}-(0[1-9]|1[0-2])$/', $budgetMonth)) {
+    elseif (
+    !preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $budgetMonth)
+    || !DateTime::createFromFormat('!Y-m', $budgetMonth)
+    || DateTime::createFromFormat('!Y-m', $budgetMonth)->format('Y-m') !== $budgetMonth
+) {
 
-        $error = 'Please select a valid month.';
-    }
+    $error = 'Please select a valid month.';
+
+}
 
     else {
 
