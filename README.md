@@ -2,7 +2,7 @@
 
 RupeeTrack is a web-based personal expense management application designed to help users record and organize daily expenses in Sri Lankan Rupees (LKR). It includes features for managing expense categories, setting monthly budgets, and reviewing spending summaries and reports.
 
-> **Project status:** Academic/personal project in development. The repository contains the application source code and project documentation. The application has not been independently deployed or verified as production-ready.
+> **Project status:** Personal project — currently under development. The repository contains the application source code and project documentation. The application has not been independently deployed or verified as production-ready.
 
 ## Features
 
@@ -193,7 +193,7 @@ The initial project scope focuses on manually entered personal expenses and basi
 
 ## Learning and Development
 
-This project is part of my learning in web application development. It has given me an opportunity to work with PHP, PostgreSQL, database relationships, authentication flows and the structure of a multi-page web application.
+This personal project is helping me learn web application development. It has given me an opportunity to work with PHP, PostgreSQL, database relationships, authentication flows and the structure of a multi-page web application.
 
 Some implementation work was completed with the assistance of AI tools. I am continuing to review the code, understand the design decisions and improve my ability to explain and maintain the application.
 
